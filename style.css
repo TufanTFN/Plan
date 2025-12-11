@@ -1,0 +1,160 @@
+/* --- Root Variables for Theming --- */
+:root {
+    /* Default Light Theme */
+    --background-color: #f0f2f5;
+    --container-bg: #fff;
+    --text-color: #333;
+    --border-color: #ccc;
+    --table-header-bg: #f8f9fa;
+    --table-row-border: #e0e0e0;
+    --primary-button-bg: #007bff;
+    --primary-button-hover: #0056b3;
+}
+
+/* --- Base Styles (Uses Light Theme Variables) --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color); 
+    padding: 20px;
+    color: var(--text-color);
+}
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--container-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+h1, h2 { color: var(--text-color); }
+
+/* --- Login & Hidden Styles --- */
+.hidden {
+    display: none !important;
+}
+.center-screen {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    background: var(--container-bg); 
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* --- Form & Input Styles --- */
+#employee-form input, 
+#employee-form button, 
+#employee-form select, 
+#login-form input, 
+#login-form button,
+#setup-form input,
+#setup-form button,
+#theme-selector,
+#unit-filter 
+{
+    padding: 10px;
+    margin: 8px 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--container-bg);
+    color: var(--text-color);
+}
+#submit-btn {
+    background-color: var(--primary-button-bg);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#submit-btn:hover { background-color: var(--primary-button-hover); }
+
+/* Static button colors (login/setup/logout/csv) for consistent branding */
+#login-btn, #setup-btn { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+#export-csv-btn { background-color: #28a745; color: white; }
+#logout-btn { background-color: #f44336; color: white; }
+
+/* --- Controls & Table Styles --- */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center; 
+    flex-wrap: wrap; 
+}
+#search-input { 
+    flex-grow: 1; 
+    min-width: 150px; 
+}
+#unit-filter, #theme-selector { 
+    flex-basis: auto; 
+    width: auto;
+}
+
+#employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em; 
+}
+#employee-table th, #employee-table td {
+    border: 1px solid var(--table-row-border);
+    padding: 8px; 
+    text-align: left;
+}
+#employee-table th {
+    background-color: var(--table-header-bg);
+    font-weight: bold;
+    color: var(--text-color);
+}
+.action-btn {
+    padding: 4px 8px; 
+    margin-right: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    color: white;
+}
+.edit-btn { background-color: #ffc107; }
+.delete-btn { background-color: #dc3545; }
+
+/* ========================================================= */
+/* --- THEME DEFINITIONS --- */
+/* ========================================================= */
+
+/* 1. Dark Theme */
+.dark-theme {
+    --background-color: #1c2128; /* Dark background */
+    --container-bg: #22272e;    /* Slightly lighter container */
+    --text-color: #f0f6fc;      /* Light text */
+    --border-color: #444c56;
+    --table-header-bg: #333842;
+    --table-row-border: #444c56;
+    --primary-button-bg: #58a6ff;
+    --primary-button-hover: #79c0ff;
+}
+/* Ensure shadows are visible on dark background */
+.dark-theme .container, .dark-theme .center-screen {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* 2. High Contrast Theme (Accessibility focused) */
+.high-contrast-theme {
+    --background-color: #fff;   /* White background */
+    --container-bg: #fff;
+    --text-color: #000;         /* Pure black text */
+    --border-color: #000;       /* Thick black borders */
+    --table-header-bg: #ccc;
+    --table-row-border: #000;
+    --primary-button-bg: #000;
+    --primary-button-hover: #333;
+}
+/* Ensure visibility for inputs in high contrast */
+.high-contrast-theme #employee-form input,
+.high-contrast-theme #employee-form select,
+.high-contrast-theme #search-input,
+.high-contrast-theme #unit-filter,
+.high-contrast-theme #theme-selector {
+    border: 3px solid var(--border-color);
+}
